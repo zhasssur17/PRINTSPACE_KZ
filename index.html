@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PRINTSPACE_KZ</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--b:#1f4fff;--bd:#0f2fa8;--bl:#eef2ff;--ink:#0b1533;--mut:#5b6685;--line:#dfe5f7}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.5;overflow-x:hidden}
+h1,h2,h3,.brand{font-family:Montserrat,Inter,sans-serif;letter-spacing:-.025em}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}a{color:var(--b)}
+.hide{display:none!important}
+.wrap{max-width:1160px;margin:auto;padding:0 5vw}
+/* buttons */
+.btn{border:0;background:var(--b);color:#fff;padding:13px 26px;border-radius:999px;font-weight:600;text-decoration:none;display:inline-block;transition:transform .15s,background .15s,box-shadow .15s}
+.btn:hover{background:var(--bd);transform:translateY(-2px);box-shadow:0 10px 24px rgba(31,79,255,.3)}
+.btn.ghost{background:#fff;color:var(--b);border:1.5px solid var(--b)}
+.btn.ghost:hover{background:var(--bl);box-shadow:none}
+.btn.white{background:#fff;color:var(--b)}
+.btn.sm{padding:7px 15px;font-size:14px}
+.btn.red{background:#d92d20}
+.pill{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;transition:.15s}
+.pill:hover{border-color:var(--b)}
+.pill.on{background:var(--b);color:#fff;border-color:var(--b)}
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{font-weight:800;font-size:21px;color:var(--ink);text-decoration:none}
+.brand b{color:var(--b)}
+.tools{display:flex;gap:8px;align-items:center}
+/* hero */
+.hero{position:relative;padding:9vh 0 10vh;background:radial-gradient(900px 500px at 85% 10%,#dfe7ff,transparent 60%),#fff}
+.hero .wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(40px,7.4vw,92px);line-height:.98;font-weight:800;clip-path:inset(0 100% 0 0);animation:sweep 1.5s .2s cubic-bezier(.7,0,.2,1) forwards}
+.hero h1 em{font-style:normal;color:var(--b)}
+.rel{position:relative;display:inline-block;max-width:100%}
+.rel .head{position:absolute;top:-4px;bottom:-4px;width:4px;background:var(--b);border-radius:2px;left:0;opacity:0;animation:headm 1.5s .2s cubic-bezier(.7,0,.2,1) forwards;box-shadow:0 0 24px var(--b)}
+@keyframes sweep{to{clip-path:inset(0 0 0 0)}}
+@keyframes headm{0%{left:0;opacity:1}92%{opacity:1}100%{left:100%;opacity:0}}
+.hero p.sub{max-width:480px;margin:26px 0 32px;color:var(--mut);font-size:18px}
+.hero .btns{display:flex;gap:12px;flex-wrap:wrap}
+/* paper stack */
+.stack{position:relative;aspect-ratio:3/4;max-width:380px;width:100%;margin:auto;perspective:900px}
+.sheet{position:absolute;inset:0;border-radius:14px;background:#fff;border:1px solid var(--line);box-shadow:0 30px 60px rgba(15,47,168,.18);transition:transform .25s ease-out}
+.sheet.s1{background:var(--bl);transform:rotate(calc(-8deg + var(--ry,0deg))) translate(-6%,3%)}
+.sheet.s2{background:#c9d6ff;transform:rotate(calc(5deg + var(--ry,0deg))) translate(5%,-2%)}
+.sheet.s3{padding:28px;display:flex;flex-direction:column;justify-content:space-between;transform:rotateY(calc(var(--ry,0deg)*1.5)) rotateX(calc(var(--rx,0deg)*-1))}
+.sheet .bars{display:flex;gap:0;height:12px;border-radius:3px;overflow:hidden}
+.sheet .bars i{flex:1}
+.sheet .bars i:nth-child(1){background:#00aeef}.sheet .bars i:nth-child(2){background:#ec008c}.sheet .bars i:nth-child(3){background:#fff200}.sheet .bars i:nth-child(4){background:#111}
+.sheet .logo{font-family:Montserrat;font-weight:800;font-size:28px;line-height:1}
+.sheet .logo b{color:var(--b)}
+.sheet .ln{height:8px;border-radius:4px;background:var(--bl);margin-top:9px}
+.sheet .reg{width:44px;height:44px;border:2px solid var(--ink);border-radius:50%;position:relative;align-self:flex-end}
+.sheet .reg:before,.sheet .reg:after{content:"";position:absolute;background:var(--ink)}
+.sheet .reg:before{left:50%;top:-8px;bottom:-8px;width:2px;margin-left:-1px}.sheet .reg:after{top:50%;left:-8px;right:-8px;height:2px;margin-top:-1px}
+/* sections */
+section{padding:70px 0}
+h2.t{font-size:clamp(28px,4vw,44px);font-weight:800}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:28px}
+.svc div{background:var(--bl);border-radius:22px;padding:26px}
+.svc h3{font-size:18px;margin-bottom:6px}.svc p{color:var(--mut);font-size:15px}
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+.card{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#fff;display:flex;flex-direction:column;transition:border-color .2s,transform .2s,box-shadow .2s}
+.card:hover{border-color:var(--b);transform:translateY(-4px);box-shadow:0 18px 40px rgba(31,79,255,.14)}
+.card .img{aspect-ratio:4/3;background:linear-gradient(135deg,#e4ebff,#f6f8ff) center/cover;display:grid;place-items:center;color:var(--b);font-family:Montserrat;font-weight:800;font-size:34px;position:relative}
+.card .img:before{content:"";position:absolute;left:14px;top:14px;width:14px;height:14px;border:solid var(--b);border-width:1.5px 0 0 1.5px;opacity:.5}
+.card .img:after{content:"";position:absolute;right:14px;bottom:14px;width:14px;height:14px;border:solid var(--b);border-width:0 1.5px 1.5px 0;opacity:.5}
+.card .in{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:16px}
+.card .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:10px}
+.price{font-weight:700;color:var(--b);font-size:18px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;margin-top:28px;counter-reset:s}
+.steps div{counter-increment:s;border-top:2px solid var(--ink);padding-top:14px}
+.steps div:before{content:counter(s);font-family:Montserrat;font-weight:800;font-size:34px;color:var(--b)}
+.steps p{color:var(--mut)}
+.cta{background:var(--b);color:#fff;border-radius:32px;padding:clamp(30px,6vw,64px);display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.cta h2{font-size:clamp(26px,4vw,40px);max-width:560px}
+footer{padding:36px 0;margin-top:50px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+footer .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+footer a{text-decoration:none;margin-right:14px}
+/* dialogs */
+dialog{border:0;border-radius:24px;padding:26px;width:min(520px,94vw);max-height:90vh;box-shadow:0 24px 80px rgba(15,47,168,.3)}
+dialog::backdrop{background:rgba(11,21,51,.5);backdrop-filter:blur(3px)}
+dialog h3{margin-bottom:14px;font-size:22px}
+label{display:block;font-size:13px;color:var(--mut);margin:12px 0 5px}
+input,textarea,select{width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:12px;background:#fff}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--b);border-color:var(--b)}
+.li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}
+.qty button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:#fff}
+.total{display:flex;justify-content:space-between;font-weight:700;font-size:20px;margin:16px 0}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;justify-content:flex-end}
+/* admin */
+#admin{padding:28px 0 60px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.scroll{overflow-x:auto}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:16px 0}
+.stat div{background:var(--bl);border-radius:18px;padding:18px}
+.stat b{display:block;font-size:28px;font-family:Montserrat;color:var(--b)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.login{max-width:400px;margin:10vh auto;background:#fff;border:1px solid var(--line);border-radius:26px;padding:32px;box-shadow:0 20px 60px rgba(31,79,255,.12)}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 20px;border-radius:999px;z-index:300;opacity:0;transition:opacity .3s;pointer-events:none}
+#toast.on{opacity:1}
+#printArea{display:none}
+@media print{body>*:not(#printArea){display:none!important}#printArea{display:block;padding:20px;color:#000}#printArea h1{font-size:24px;margin-bottom:4px}#printArea table{margin:16px 0}#printArea th,#printArea td{border:1px solid #999}}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.stack{max-width:260px;margin-top:20px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div id="shop">
+<header><div class="wrap">
+  <a class="brand" href="#">PRINTSPACE<b>_KZ</b></a>
+  <div class="tools">
+    <button class="pill" data-lang="kk">ҚАЗ</button>
+    <button class="pill" data-lang="ru">РУС</button>
+    <button class="btn sm" id="cartBtn"></button>
+  </div>
+</div></header>
+
+<main>
+<div class="hero"><div class="wrap">
+  <div>
+    <div class="rel"><h1 id="heroT"></h1><i class="head"></i></div>
+    <p class="sub" id="heroS"></p>
+    <div class="btns"><a class="btn" href="#catalog" id="toCat"></a><a class="btn ghost" id="heroWa" target="_blank" rel="noopener"></a></div>
+  </div>
+  <div class="stack" id="stack">
+    <div class="sheet s1"></div><div class="sheet s2"></div>
+    <div class="sheet s3">
+      <div class="bars"><i></i><i></i><i></i><i></i></div>
+      <div><div class="logo">PRINT<br>SPACE<b>_KZ</b></div><div class="ln" style="width:80%"></div><div class="ln" style="width:60%"></div><div class="ln" style="width:70%"></div></div>
+      <div class="reg"></div>
+    </div>
+  </div>
+</div></div>
+
+<section><div class="wrap">
+  <h2 class="t" id="svcT"></h2>
+  <div class="svc" id="svc"></div>
+</div></section>
+
+<section id="catalog"><div class="wrap">
+  <h2 class="t" id="catT"></h2>
+  <div class="cats" id="cats"></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 class="t" id="howT"></h2>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="cta"><h2 id="ctaT"></h2><a class="btn white" id="ctaWa" target="_blank" rel="noopener"></a></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div id="loc"></div>
+  <div><a href="https://www.instagram.com/printspace_kz" target="_blank" rel="noopener">Instagram @printspace_kz</a><a href="https://wa.me/77775413011" target="_blank" rel="noopener">WhatsApp +7 777 541 30 11</a><a href="#admin" id="admLink"></a></div>
+</div></footer>
+</div>
+
+<div id="admin" class="hide"><div class="wrap" id="adminIn"></div></div>
+<dialog id="cartD"></dialog>
+<dialog id="editD"></dialog>
+<div id="printArea"></div>
+<div id="toast"></div>
+
+<script type="module">
+/* ====== SETTINGS: Firebase мәндерін осында қойыңыз ====== */
+const FIREBASE = { apiKey:"", authDomain:"", projectId:"", appId:"" };
+const WA = "77775413011";
+
+/* ====== TEXTS ====== */
+const T = {
+ kk:{heroT:"Идеяңыз қағазда",heroS:"Фото, полиграфия, түптеу және жеке дизайн. Түркістан облысы.",cat:"Каталогқа өту",wa:"WhatsApp-қа жазу",svcT:"Не істейміз",catT:"Каталог",howT:"Қалай тапсырыс беру",ctaT:"Макетіңіз жоқ па? Идеяңызды айтыңыз, біз дизайнын жасаймыз.",all:"Барлығы",add:"Себетке",cart:"Себет",empty:"Себет бос. Каталогтан тауар таңдаңыз.",total:"Барлығы",name:"Атыңыз",phone:"Телефон",note:"Ескертпе (өлшем, мәтін, макет)",send:"Тапсырыс беру",close:"Жабу",done:"Тапсырыс қабылданды! Нөмірі:",sendWa:"WhatsApp-қа жіберу",loc:"Түркістан облысы, Қазақстан",fill:"Аты мен телефонды толтырыңыз",adm:"Әкімші",
+  svc:[["Фото басып шығару","10×15, A5, A4. Глянц, матовый, самоклей, ламинат."],["Құжат және түптеу","Ақ-қара және түрлі түсті басып шығару, кітап пен журнал түптеу."],["Жеке дизайн","Шақыру билеттері, стикерлер, сатин лента, Kinder стиліндегі қаптама."]],
+  steps:[["Таңдаңыз","Каталогтан тауар таңдап, себетке салыңыз."],["Тапсырыс беріңіз","Аты мен телефонды қалдырыңыз, WhatsApp арқылы макетті жіберіңіз."],["Алыңыз","Дайын болғанда сізбен байланысамыз."]]},
+ ru:{heroT:"Ваша идея на бумаге",heroS:"Фотопечать, полиграфия, переплёт и индивидуальный дизайн. Туркестанская область.",cat:"К каталогу",wa:"Написать в WhatsApp",svcT:"Что мы делаем",catT:"Каталог",howT:"Как заказать",ctaT:"Нет макета? Расскажите идею, мы сделаем дизайн.",all:"Все",add:"В корзину",cart:"Корзина",empty:"Корзина пуста. Выберите товар в каталоге.",total:"Итого",name:"Ваше имя",phone:"Телефон",note:"Комментарий (размер, текст, макет)",send:"Оформить заказ",close:"Закрыть",done:"Заказ принят! Номер:",sendWa:"Отправить в WhatsApp",loc:"Туркестанская область, Казахстан",fill:"Заполните имя и телефон",adm:"Админ",
+  svc:[["Фотопечать","10×15, A5, A4. Глянец, матовое, самоклейка, ламинат."],["Документы и переплёт","Ч/б и цветная печать, переплёт книг и журналов."],["Индивидуальный дизайн","Приглашения, стикеры, сатиновые ленты, упаковка в стиле Kinder."]],
+  steps:[["Выберите","Выберите товар в каталоге и добавьте в корзину."],["Оформите заказ","Оставьте имя и телефон, макет пришлите в WhatsApp."],["Получите","Свяжемся с вами, когда заказ будет готов."]]}
+};
+const CATS = {photo:["Фото","Фото"],print:["Басып шығару","Печать"],bind:["Түптеу","Переплёт"],design:["Дизайн","Дизайн"],gift:["Сыйлық","Подарки"]};
+const SEED = [
+ {id:"p1",cat:"photo",kk:"Фото 10×15 глянц",ru:"Фото 10×15 глянец",price:100,img:""},
+ {id:"p2",cat:"photo",kk:"Фото A5 матовый",ru:"Фото A5 матовое",price:300,img:""},
+ {id:"p3",cat:"photo",kk:"Фото A4 ламинатталған",ru:"Фото A4 ламинированное",price:700,img:""},
+ {id:"p4",cat:"photo",kk:"Самоклей глянц фото",ru:"Фото на самоклейке глянец",price:500,img:""},
+ {id:"p5",cat:"print",kk:"Ақ-қара құжат (бет)",ru:"Ч/б документ (стр.)",price:30,img:""},
+ {id:"p6",cat:"print",kk:"Түрлі түсті құжат (бет)",ru:"Цветной документ (стр.)",price:100,img:""},
+ {id:"p7",cat:"bind",kk:"Кітап / құжат түптеу",ru:"Переплёт книги / документа",price:1500,img:""},
+ {id:"p8",cat:"gift",kk:"Сатин лента + жазу",ru:"Сатиновая лента с надписью",price:800,img:""},
+ {id:"p9",cat:"design",kk:"Шақыру билеті",ru:"Пригласительный",price:600,img:""},
+ {id:"p10",cat:"design",kk:"Стикерлер жинағы",ru:"Набор стикеров",price:1000,img:""},
+ {id:"p11",cat:"gift",kk:"Kinder стиліндегі қаптама",ru:"Упаковка в стиле Kinder",price:2500,img:""},
+ {id:"p12",cat:"design",kk:"Жеке журнал / фотожинақ",ru:"Журнал / фотокнига на заказ",price:5000,img:""}
+];
+const SETT0 = {heroT_kk:"",heroT_ru:"",heroS_kk:"",heroS_ru:""};
+
+/* ====== BACKEND: Firebase немесе demo ====== */
+const LS=(k,v)=>v===undefined?JSON.parse(localStorage.getItem("ps_"+k)||"null"):localStorage.setItem("ps_"+k,JSON.stringify(v));
+let B, demo=!FIREBASE.apiKey;
+async function initBackend(){
+ if(demo){
+  B={
+   async products(){let p=LS("products");if(!p){p=SEED;LS("products",p)}return p},
+   async saveProduct(p){const a=await this.products();const i=a.findIndex(x=>x.id===p.id);i<0?a.push(p):a[i]=p;LS("products",a)},
+   async delProduct(id){LS("products",(await this.products()).filter(x=>x.id!==id))},
+   async orders(){return LS("orders")||[]},
+   async addOrder(o){const a=await this.orders();a.unshift(o);LS("orders",a)},
+   async setOrder(id,patch){const a=await this.orders();Object.assign(a.find(x=>x.id===id),patch);LS("orders",a)},
+   async settings(){return LS("settings")||SETT0},
+   async saveSettings(s){LS("settings",s)},
+   async login(e,p){if(e==="admin@demo"&&p==="demo"){LS("admin",1);return}throw 0},
+   async logout(){LS("admin",0)}, isAdmin(){return !!LS("admin")}
+  };return;
+ }
+ const V="10.12.2",u=m=>`https://www.gstatic.com/firebasejs/${V}/firebase-${m}.js`;
+ const [{initializeApp},A,F]=await Promise.all([import(u("app")),import(u("auth")),import(u("firestore"))]);
+ const app=initializeApp(FIREBASE),auth=A.getAuth(app),db=F.getFirestore(app);
+ await new Promise(r=>A.onAuthStateChanged(auth,r));
+ const all=async c=>(await F.getDocs(F.collection(db,c))).docs.map(d=>({...d.data(),id:d.id}));
+ B={
+  async products(){let p=await all("products");if(!p.length&&auth.currentUser){for(const s of SEED){const{id,...d}=s;await F.setDoc(F.doc(db,"products",id),d)}p=SEED}return p.length?p:SEED},
+  async saveProduct(p){const{id,...d}=p;await F.setDoc(F.doc(db,"products",id),d)},
+  async delProduct(id){await F.deleteDoc(F.doc(db,"products",id))},
+  async orders(){return(await all("orders")).sort((a,b)=>b.date-a.date)},
+  async addOrder(o){const{id,...d}=o;await F.setDoc(F.doc(db,"orders",id),d)},
+  async setOrder(id,patch){await F.updateDoc(F.doc(db,"orders",id),patch)},
+  async settings(){const s=await F.getDoc(F.doc(db,"site","settings"));return s.exists()?s.data():SETT0},
+  async saveSettings(s){await F.setDoc(F.doc(db,"site","settings"),s)},
+  async login(e,p){await A.signInWithEmailAndPassword(auth,e,p)},
+  async logout(){await A.signOut(auth)}, isAdmin(){return !!auth.currentUser}
+ };
+}
+
+/* ====== HELPERS ====== */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>Number(n).toLocaleString("ru-RU")+" ₸";
+const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2200)};
+const dstr=t=>new Date(t).toLocaleString("ru-RU",{dateStyle:"short",timeStyle:"short"});
+let lang=localStorage.getItem("ps_lang")||"kk",products=[],sett=SETT0,cat="all",cart=LS("cart")||{};
+const L=()=>T[lang],pn=p=>p[lang]||p.kk||p.ru;
+const cartN=()=>Object.values(cart).reduce((a,b)=>a+b,0);
+
+/* ====== SHOP ====== */
+function applyLang(){
+ const t=L();document.documentElement.lang=lang;localStorage.setItem("ps_lang",lang);
+ $("#heroT").innerHTML=esc(sett["heroT_"+lang]||t.heroT);$("#heroS").textContent=sett["heroS_"+lang]||t.heroS;
+ $("#toCat").textContent=t.cat;$("#heroWa").textContent=t.wa;$("#heroWa").href="https://wa.me/"+WA;
+ $("#ctaWa").textContent=t.wa;$("#ctaWa").href="https://wa.me/"+WA;
+ ["svcT","catT","howT","ctaT"].forEach(k=>$("#"+k).textContent=t[k]);
+ $("#loc").textContent=t.loc;$("#admLink").textContent=t.adm;
+ $("#svc").innerHTML=t.svc.map(s=>`<div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join("");
+ $("#steps").innerHTML=t.steps.map(s=>`<div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join("");
+ $$("[data-lang]").forEach(b=>b.classList.toggle("on",b.dataset.lang===lang));
+ cartBtn();renderCats();renderGrid();
+}
+const cartBtn=()=>{$("#cartBtn").textContent=L().cart+" · "+cartN()};
+function renderCats(){
+ const i=lang==="kk"?0:1;
+ $("#cats").innerHTML=`<button class="pill ${cat==="all"?"on":""}" data-c="all">${L().all}</button>`+Object.entries(CATS).map(([k,v])=>`<button class="pill ${cat===k?"on":""}" data-c="${k}">${v[i]}</button>`).join("");
+ $$("#cats [data-c]").forEach(b=>b.onclick=()=>{cat=b.dataset.c;renderCats();renderGrid()});
+}
+function renderGrid(){
+ $("#grid").innerHTML=products.filter(p=>cat==="all"||p.cat===cat).map(p=>`
+ <div class="card"><div class="img" style="${p.img?`background-image:url('${esc(p.img)}')`:""}">${p.img?"":"PS"}</div>
+ <div class="in"><h3>${esc(pn(p))}</h3><div class="row"><span class="price">${fmt(p.price)}</span><button class="btn sm" data-add="${p.id}">${L().add}</button></div></div></div>`).join("");
+ $$("[data-add]").forEach(b=>b.onclick=()=>{cart[b.dataset.add]=(cart[b.dataset.add]||0)+1;saveCart();toast("✓ "+L().cart)});
+}
+function saveCart(){LS("cart",cart);cartBtn()}
+function openCart(){
+ const t=L(),d=$("#cartD"),it=Object.entries(cart).map(([id,q])=>{const p=products.find(x=>x.id===id);return p&&{id,name:p.kk+" / "+p.ru,label:pn(p),price:p.price,qty:q}}).filter(Boolean);
+ const sum=it.reduce((a,x)=>a+x.price*x.qty,0);
+ d.innerHTML=`<h3>${t.cart}</h3>`+(it.length?it.map(x=>`<div class="li"><span>${esc(x.label)}<br><small>${fmt(x.price)}</small></span><span class="qty"><button data-m="${x.id}">−</button> ${x.qty} <button data-p="${x.id}">+</button></span></div>`).join("")+
+ `<div class="total"><span>${t.total}</span><span>${fmt(sum)}</span></div>
+ <label>${t.name}</label><input id="cn"><label>${t.phone}</label><input id="cp" type="tel" placeholder="+7"><label>${t.note}</label><textarea id="cc" rows="3"></textarea>
+ <div class="btnrow"><button class="btn ghost" id="cx">${t.close}</button><button class="btn" id="cs">${t.send}</button></div>`
+ :`<p style="color:var(--mut)">${t.empty}</p><div class="btnrow"><button class="btn ghost" id="cx">${t.close}</button></div>`);
+ d.showModal();$("#cx").onclick=()=>d.close();
+ $$("#cartD [data-m]").forEach(b=>b.onclick=()=>{const id=b.dataset.m;if(--cart[id]<=0)delete cart[id];saveCart();openCart()});
+ $$("#cartD [data-p]").forEach(b=>b.onclick=()=>{cart[b.dataset.p]++;saveCart();openCart()});
+ if($("#cs"))$("#cs").onclick=async()=>{
+  const name=$("#cn").value.trim(),phone=$("#cp").value.trim();if(!name||!phone)return toast(t.fill);
+  const o={id:"PS"+Date.now().toString().slice(-7),date:Date.now(),name,phone,note:$("#cc").value.trim(),items:it.map(({id,name,price,qty})=>({id,name,price,qty})),total:sum,status:"new"};
+  try{await B.addOrder(o)}catch(e){return toast("Error")}
+  cart={};saveCart();
+  const msg=`PRINTSPACE_KZ ${o.id}\n${name}, ${phone}\n`+it.map(x=>`• ${x.label} × ${x.qty} = ${x.price*x.qty}`).join("\n")+`\n${t.total}: ${sum} ₸`+(o.note?"\n"+o.note:"");
+  d.innerHTML=`<h3>✓ ${t.done} ${o.id}</h3><div class="btnrow" style="justify-content:flex-start"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(msg)}">${t.sendWa}</a><button class="btn ghost" id="cx">${t.close}</button></div>`;
+  $("#cx").onclick=()=>d.close();
+ };
+}
+$("#cartBtn").onclick=openCart;
+$$("[data-lang]").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;applyLang();if(!$("#admin").classList.contains("hide"))renderAdmin()});
+$("#stack").addEventListener("pointermove",e=>{const r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;const s=e.currentTarget.style;s.setProperty("--ry",x*14+"deg");s.setProperty("--rx",y*14+"deg")});
+$("#stack").addEventListener("pointerleave",e=>{e.currentTarget.style.setProperty("--ry","0deg");e.currentTarget.style.setProperty("--rx","0deg")});
+
+/* ====== ADMIN ====== */
+let tab="orders";
+const AT={
+ kk:{login:"Әкімші кіруі",email:"Email",pass:"Құпия сөз",in:"Кіру",out:"Шығу",orders:"Тапсырыстар",prod:"Тауарлар",texts:"Мәтіндер",rep:"Есеп",site:"Сайтқа өту",wrong:"Email немесе құпия сөз қате",newP:"+ Жаңа тауар",edit:"Өзгерту",del:"Өшіру",save:"Сақтау",cancel:"Болдырмау",pname:"Атауы (қазақша)",pnameR:"Атауы (орысша)",pprice:"Бағасы ₸",pimg:"Сурет сілтемесі (URL)",pcat:"Санат",status:{new:"Жаңа",work:"Жұмыста",done:"Дайын",cancel:"Бас тартылған"},inv:"Накладной",from:"Бастап",to:"Дейін",cnt:"Тапсырыс саны",sum:"Сома",print:"PDF / Басып шығару",none:"Әзірге бос",hint:"Басты беттің тақырыбы мен сипаттамасы. Бос қалдырсаңыз стандартты мәтін шығады.",demoNote:"DEMO режим: деректер тек осы браузерде. Firebase қосыңыз.",cl:"Клиент",date:"Күні",item:"Тауар",qty:"Саны",pr:"Бағасы",ssum:"Сомасы",sign:"Қолы"},
+ ru:{login:"Вход для админа",email:"Email",pass:"Пароль",in:"Войти",out:"Выйти",orders:"Заказы",prod:"Товары",texts:"Тексты",rep:"Отчёт",site:"На сайт",wrong:"Неверный email или пароль",newP:"+ Новый товар",edit:"Изменить",del:"Удалить",save:"Сохранить",cancel:"Отмена",pname:"Название (каз.)",pnameR:"Название (рус.)",pprice:"Цена ₸",pimg:"Ссылка на фото (URL)",pcat:"Категория",status:{new:"Новый",work:"В работе",done:"Готов",cancel:"Отменён"},inv:"Накладная",from:"С",to:"По",cnt:"Кол-во заказов",sum:"Сумма",print:"PDF / Печать",none:"Пока пусто",hint:"Заголовок и подзаголовок главной. Пусто = текст по умолчанию.",demoNote:"DEMO режим: данные только в этом браузере. Подключите Firebase.",cl:"Клиент",date:"Дата",item:"Товар",qty:"Кол-во",pr:"Цена",ssum:"Сумма",sign:"Подпись"}
+};
+const A_=()=>AT[lang];
+function route(){
+ const adm=location.hash==="#admin";
+ $("#admin").classList.toggle("hide",!adm);$("#shop").classList.toggle("hide",adm);
+ window.scrollTo(0,0);if(adm)renderAdmin();
+}
+window.addEventListener("hashchange",route);
+async function renderAdmin(){
+ const a=A_(),el=$("#adminIn");
+ if(!B.isAdmin()){
+  el.innerHTML=`<div class="login"><h2>${a.login}</h2>${demo?`<p style="color:var(--mut);margin:10px 0">${a.demoNote}<br><b>admin@demo / demo</b></p>`:""}
+  <label>${a.email}</label><input id="le" type="email" autocomplete="username"><label>${a.pass}</label><input id="lp" type="password" autocomplete="current-password">
+  <div class="btnrow" style="justify-content:flex-start"><button class="btn" id="lb">${a.in}</button><a class="btn ghost" href="#">${a.site}</a></div></div>`;
+  $("#lb").onclick=async()=>{try{await B.login($("#le").value.trim(),$("#lp").value);renderAdmin()}catch(e){toast(a.wrong)}};
+  $("#lp").onkeydown=e=>e.key==="Enter"&&$("#lb").click();return;
+ }
+ el.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><h2 class="brand">PRINTSPACE<span style="color:var(--b)">_KZ</span></h2>
+ <div class="tools"><button class="pill ${lang==="kk"?"on":""}" data-l="kk">ҚАЗ</button><button class="pill ${lang==="ru"?"on":""}" data-l="ru">РУС</button><a class="btn ghost sm" href="#">${a.site}</a><button class="btn sm" id="lo">${a.out}</button></div></div>
+ <div class="tabs">${["orders","prod","texts","rep"].map(k=>`<button class="pill ${tab===k?"on":""}" data-t="${k}">${a[k]}</button>`).join("")}</div><div id="tabBody"></div>`;
+ $$("#admin [data-l]").forEach(b=>b.onclick=()=>{lang=b.dataset.l;applyLang();renderAdmin()});
+ $$("#admin [data-t]").forEach(b=>b.onclick=()=>{tab=b.dataset.t;renderAdmin()});
+ $("#lo").onclick=async()=>{await B.logout();renderAdmin()};
+ const body=$("#tabBody");
+ try{await({orders:tabOrders,prod:tabProducts,texts:tabTexts,rep:tabReport}[tab])(body,a)}catch(e){body.textContent="Error: "+e.message}
+}
+async function tabOrders(body,a){
+ const os=await B.orders();
+ body.innerHTML=os.length?`<div class="scroll"><table><tr><th>№</th><th>${a.date}</th><th>${a.cl}</th><th>${a.item}</th><th>${a.sum}</th><th></th><th></th></tr>`+os.map(o=>`<tr><td>${o.id}</td><td>${dstr(o.date)}</td><td>${esc(o.name)}<br><small>${esc(o.phone)}</small></td>
+ <td>${o.items.map(i=>esc(i.name.split(" / ")[lang==="kk"?0:1]||i.name)+" ×"+i.qty).join("<br>")}${o.note?`<br><small>${esc(o.note)}</small>`:""}</td><td>${fmt(o.total)}</td>
+ <td><select data-s="${o.id}">${Object.entries(a.status).map(([k,v])=>`<option value="${k}" ${o.status===k?"selected":""}>${v}</option>`).join("")}</select></td>
+ <td><button class="btn sm" data-inv="${o.id}">${a.inv}</button></td></tr>`).join("")+`</table></div>`:`<p>${a.none}</p>`;
+ $$("#tabBody [data-s]").forEach(s=>s.onchange=async()=>{await B.setOrder(s.dataset.s,{status:s.value});toast("✓")});
+ $$("#tabBody [data-inv]").forEach(b=>b.onclick=()=>printInvoice(os.find(o=>o.id===b.dataset.inv)));
+}
+function printInvoice(o){
+ const a=A_();
+ $("#printArea").innerHTML=`<h1>PRINTSPACE_KZ — ${a.inv} № ${o.id}</h1><p>${dstr(o.date)}<br>${a.cl}: ${esc(o.name)}, ${esc(o.phone)}<br>WhatsApp +7 777 541 30 11 · @printspace_kz</p>
+ <table><tr><th>#</th><th>${a.item}</th><th>${a.qty}</th><th>${a.pr}</th><th>${a.ssum}</th></tr>`+o.items.map((i,n)=>`<tr><td>${n+1}</td><td>${esc(i.name)}</td><td>${i.qty}</td><td>${fmt(i.price)}</td><td>${fmt(i.price*i.qty)}</td></tr>`).join("")+
+ `<tr><th colspan="4" style="text-align:right">${L().total}</th><th>${fmt(o.total)}</th></tr></table>${o.note?`<p>${esc(o.note)}</p>`:""}<p style="margin-top:50px">${a.sign}: ____________________</p>`;
+ setTimeout(()=>window.print(),100);
+}
+async function tabProducts(body,a){
+ products=await B.products();
+ body.innerHTML=`<button class="btn sm" id="np">${a.newP}</button><div class="scroll" style="margin-top:14px"><table><tr><th></th><th>${a.pname}</th><th>${a.pnameR}</th><th>${a.pprice}</th><th></th></tr>`+products.map(p=>`<tr><td>${p.img?`<img src="${esc(p.img)}" width="40" height="40" style="object-fit:cover;border-radius:8px">`:""}</td><td>${esc(p.kk)}</td><td>${esc(p.ru)}</td><td>${fmt(p.price)}</td>
+ <td style="white-space:nowrap"><button class="btn ghost sm" data-e="${p.id}">${a.edit}</button> <button class="btn red sm" data-d="${p.id}">${a.del}</button></td></tr>`).join("")+`</table></div>`;
+ $("#np").onclick=()=>editProduct({id:"p"+Date.now(),cat:"photo",kk:"",ru:"",price:0,img:""});
+ $$("#tabBody [data-e]").forEach(b=>b.onclick=()=>editProduct(products.find(p=>p.id===b.dataset.e)));
+ $$("#tabBody [data-d]").forEach(b=>b.onclick=async()=>{if(confirm("OK?")){await B.delProduct(b.dataset.d);renderAdmin()}});
+}
+function editProduct(p){
+ const a=A_(),d=$("#editD");
+ d.innerHTML=`<h3>${a.edit}</h3><label>${a.pname}</label><input id="ek" value="${esc(p.kk)}"><label>${a.pnameR}</label><input id="er" value="${esc(p.ru)}">
+ <div class="two"><div><label>${a.pprice}</label><input id="ep" type="number" min="0" value="${p.price}"></div><div><label>${a.pcat}</label><select id="ec">${Object.entries(CATS).map(([k,v])=>`<option value="${k}" ${p.cat===k?"selected":""}>${v[lang==="kk"?0:1]}</option>`).join("")}</select></div></div>
+ <label>${a.pimg}</label><input id="ei" value="${esc(p.img)}" placeholder="https://...">
+ <div class="btnrow"><button class="btn ghost" id="ex">${a.cancel}</button><button class="btn" id="es">${a.save}</button></div>`;
+ d.showModal();$("#ex").onclick=()=>d.close();
+ $("#es").onclick=async()=>{await B.saveProduct({id:p.id,cat:$("#ec").value,kk:$("#ek").value.trim(),ru:$("#er").value.trim(),price:Number($("#ep").value)||0,img:$("#ei").value.trim()});d.close();toast("✓");renderAdmin()};
+}
+async function tabTexts(body,a){
+ const s=await B.settings();
+ body.innerHTML=`<p style="color:var(--mut)">${a.hint}</p>`+["heroT_kk","heroT_ru","heroS_kk","heroS_ru"].map(k=>`<label>${k}</label><input data-k="${k}" value="${esc(s[k]||"")}">`).join("")+`<button class="btn" style="margin-top:18px" id="st">${a.save}</button>`;
+ $("#st").onclick=async()=>{const n={};$$("#tabBody [data-k]").forEach(i=>n[i.dataset.k]=i.value.trim());await B.saveSettings(n);sett=n;applyLang();toast("✓")};
+}
+async function tabReport(body,a){
+ const os=await B.orders(),today=new Date().toISOString().slice(0,10),m1=today.slice(0,8)+"01";
+ body.innerHTML=`<div class="two" style="max-width:420px"><div><label>${a.from}</label><input type="date" id="rf" value="${m1}"></div><div><label>${a.to}</label><input type="date" id="rt" value="${today}"></div></div><div id="rb"></div>`;
+ const draw=()=>{
+  const f=new Date($("#rf").value+"T00:00:00").getTime(),t=new Date($("#rt").value+"T23:59:59").getTime();
+  const rs=os.filter(o=>o.date>=f&&o.date<=t&&o.status!=="cancel"),sum=rs.reduce((x,o)=>x+o.total,0);
+  const rows=rs.map(o=>`<tr><td>${o.id}</td><td>${dstr(o.date)}</td><td>${esc(o.name)}</td><td>${fmt(o.total)}</td></tr>`).join("");
+  const head=`<tr><th>№</th><th>${a.date}</th><th>${a.cl}</th><th>${a.sum}</th></tr>`;
+  $("#rb").innerHTML=`<div class="stat"><div><small>${a.cnt}</small><b>${rs.length}</b></div><div><small>${a.sum}</small><b>${fmt(sum)}</b></div></div><div class="scroll"><table>${head}${rows}</table></div><button class="btn" style="margin-top:16px" id="rp">${a.print}</button>`;
+  $("#rp").onclick=()=>{$("#printArea").innerHTML=`<h1>PRINTSPACE_KZ — ${a.rep}</h1><p>${$("#rf").value} → ${$("#rt").value}<br>${a.cnt}: ${rs.length} · ${a.sum}: ${fmt(sum)}</p><table>${head}${rows}</table>`;setTimeout(()=>window.print(),100)};
+ };
+ $("#rf").onchange=$("#rt").onchange=draw;draw();
+}
+
+/* ====== START ====== */
+(async()=>{
+ await initBackend();
+ try{products=await B.products();sett=await B.settings()}catch(e){products=SEED}
+ applyLang();route();
+})();
+</script>
+</body>
+</html>
